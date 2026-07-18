@@ -1,0 +1,110 @@
+{
+  "schemes": [
+    {
+      "id": "pm_kisan",
+      "name": "PM-Kisan Samman Nidhi",
+      "category": "Financial Inclusion / Rural Development",
+      "benefit": "₹6,000 per year (₹2,000 every 4 months) via Direct Benefit Transfer",
+      "eligibility_rules": {
+        "citizenship": "Indian",
+        "occupation": ["farmer", "landholding farmer family"],
+        "must_own_agricultural_land": true,
+        "excluded_if_any": [
+          "institutional_landholder",
+          "constitutional_post_holder_current_or_former",
+          "elected_representative_mp_mla_mayor",
+          "government_employee_above_group_d",
+          "pensioner_above_10000_per_month",
+          "income_tax_payer_in_family"
+        ]
+      },
+      "how_to_apply": "Register at pmkisan.gov.in or via Common Service Centre; complete e-KYC via Aadhaar OTP",
+      "notes": "Benefit is per family unit (self + spouse + minor children), not per individual member."
+    },
+    {
+      "id": "ayushman_bharat",
+      "name": "Ayushman Bharat (PM-JAY)",
+      "category": "Healthcare",
+      "benefit": "₹5 lakh per family per year cashless hospitalization cover (additional ₹5 lakh top-up for citizens aged 70+)",
+      "eligibility_rules": {
+        "citizenship": "Indian",
+        "any_of": [
+          "age_70_or_above (regardless of income)",
+          "listed_in_SECC_2011_deprivation_criteria (kutcha house, no adult earning member, disabled member with no able-bodied adult, manual scavenger family, etc.)",
+          "listed_occupational_category (construction worker, domestic help, street vendor, etc. - 11 defined categories)"
+        ],
+        "excluded_if_any": [
+          "income_tax_payer_in_family",
+          "government_employee_with_separate_health_scheme",
+          "owns_motorised_vehicle (car/tractor, per some state rules)",
+          "large_landholder_over_defined_acreage"
+        ]
+      },
+      "how_to_apply": "Check via 'Am I Eligible' on pmjay.gov.in or Ayushman App using Aadhaar; visit CSC for assistance",
+      "notes": "70+ citizens qualify universally regardless of income as of the 2024 expansion, still in effect in 2026."
+    },
+    {
+      "id": "pmay",
+      "name": "Pradhan Mantri Awas Yojana (PMAY - Urban/Gramin)",
+      "category": "Housing",
+      "benefit": "Interest subsidy on home loans (up to 6.5%) or direct construction assistance for rural households",
+      "eligibility_rules": {
+        "citizenship": "Indian",
+        "must_not_own_pucca_house_anywhere_in_india": true,
+        "income_bands": {
+          "EWS": "up to ₹3 lakh/year",
+          "LIG": "₹3-6 lakh/year",
+          "MIG_I": "₹6-12 lakh/year",
+          "MIG_II": "₹12-18 lakh/year"
+        },
+        "priority_groups": ["SC/ST", "minorities", "widows", "single women", "senior citizens", "transgender persons", "persons with disabilities"],
+        "excluded_if_any_rural": [
+          "has_kisan_credit_card_limit_50000_or_above",
+          "government_employee_or_owns_non_agri_enterprise",
+          "monthly_income_over_15000_or_pays_income_tax",
+          "owns_refrigerator_or_landline_or_irrigated_land_over_2.5_acres"
+        ]
+      },
+      "how_to_apply": "Apply via pmaymis.gov.in (urban) or check Awaas+ survey list at gram panchayat (rural)",
+      "notes": "Rural and urban components have different exclusion criteria; only one benefit per household."
+    },
+    {
+      "id": "pm_mudra",
+      "name": "PM Mudra Yojana (PMMY)",
+      "category": "MSME / Entrepreneurship",
+      "benefit": "Collateral-free business loans up to ₹20 lakh (Shishu: up to ₹50k, Kishor: ₹50k-5L, Tarun: ₹5L-10L, Tarun Plus: ₹10L-20L)",
+      "eligibility_rules": {
+        "citizenship": "Indian",
+        "age_range": [18, 65],
+        "business_type": ["non-farm micro/small enterprise", "manufacturing", "trading", "services", "allied agriculture (dairy, poultry, beekeeping, fishery)"],
+        "excluded_if_any": [
+          "existing_loan_defaulter"
+        ],
+        "special_note": "Tarun Plus only available to those who already repaid a Tarun loan"
+      },
+      "how_to_apply": "Apply via Udyamimitra portal, JanSamarth portal, or any public/private bank",
+      "notes": "Open to individuals, proprietorships, partnerships; women entrepreneurs often get preferential rates."
+    },
+    {
+      "id": "nsp_scholarships",
+      "name": "National Scholarship Portal (NSP) - various schemes",
+      "category": "Education",
+      "benefit": "Varies by scheme: maintenance allowance, fee reimbursement, book allowance (e.g., ₹12,000/year UG under Central Sector Scheme, ₹1,000/month under NMMS)",
+      "eligibility_rules": {
+        "citizenship": "Indian",
+        "must_be_enrolled": "recognized school/college/institution, Class 1 to PhD",
+        "income_ceiling_varies_by_scheme": {
+          "pre_matric_disability": "≤ ₹2.5 lakh/year",
+          "post_matric_general": "≤ ₹2.5-3.5 lakh/year",
+          "central_sector_scheme_merit": "≤ ₹8 lakh/year (top 20 percentile Class 12)",
+          "top_class_disability": "≤ ₹8 lakh/year"
+        },
+        "category_specific": ["SC", "ST", "OBC", "EWS", "Minority", "PwD (40%+ disability)"],
+        "academic_requirement_varies": "e.g. passed Class 8 with 55% (50% SC/ST) for Class 9 pre-matric; top 20 percentile for Central Sector Scheme"
+      },
+      "how_to_apply": "One-Time Registration (OTR) at scholarships.gov.in, applications typically open June-August",
+      "notes": "Students can generally apply for only one NSP scholarship at a time; only one scheme is credited per academic year."
+    }
+  ],
+  "disclaimer": "Eligibility rules are simplified for demo purposes and based on July 2026 information. Always direct users to verify final eligibility on the official portal (linked per scheme) before applying, since rules and income thresholds are revised periodically."
+}

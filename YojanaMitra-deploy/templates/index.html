@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YojanaMitra — Find Your Schemes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --indigo: #16233A;
+    --indigo-deep: #0E1727;
+    --cream: #FBF3E3;
+    --marigold: #F2A93B;
+    --marigold-deep: #D98C1F;
+    --teal: #2F8F86;
+    --ink: #1C1B18;
+    --muted: #6B6555;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--indigo);
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(242,169,59,0.08), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(47,143,134,0.10), transparent 45%);
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 40px 16px 80px;
+  }
+
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .masthead {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .masthead .mark {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 2.1rem;
+    color: var(--cream);
+    letter-spacing: -0.01em;
+  }
+
+  .masthead .mark span { color: var(--marigold); }
+
+  .masthead p {
+    color: rgba(251,243,227,0.65);
+    font-size: 0.95rem;
+    margin-top: 6px;
+  }
+
+  .card {
+    background: var(--cream);
+    border-radius: 4px;
+    position: relative;
+    padding: 40px 36px 36px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+  }
+
+  /* perforated form edge, top and bottom */
+  .card::before, .card::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0;
+    height: 18px;
+    background-image: radial-gradient(circle, var(--indigo) 4px, transparent 4.5px);
+    background-size: 24px 18px;
+    background-repeat: repeat-x;
+  }
+  .card::before { top: -9px; }
+  .card::after { bottom: -9px; }
+
+  fieldset {
+    border: none;
+    padding: 0;
+    margin: 0 0 28px;
+  }
+
+  legend {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--indigo);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--marigold);
+    width: 100%;
+  }
+
+  .field {
+    margin-bottom: 16px;
+  }
+
+  label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  input[type="number"], select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1.5px solid #E3D9C2;
+    border-radius: 3px;
+    background: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+
+  input[type="number"]:focus, select:focus {
+    outline: 2px solid var(--teal);
+    outline-offset: 1px;
+    border-color: var(--teal);
+  }
+
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+  }
+
+  .check-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--teal);
+    flex-shrink: 0;
+  }
+
+  .check-row label {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--marigold);
+    color: var(--indigo-deep);
+    border: none;
+    padding: 15px;
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+
+  .submit-btn:hover { background: var(--marigold-deep); }
+  .submit-btn:active { transform: scale(0.99); }
+  .submit-btn:disabled { opacity: 0.6; cursor: wait; }
+
+  .submit-btn:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
+  }
+
+  .results {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1.5px dashed #D8CBAA;
+    display: none;
+  }
+
+  .results.show { display: block; }
+
+  .results h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    color: var(--indigo);
+    margin: 0 0 6px;
+  }
+
+  .results .scheme-count {
+    font-size: 0.85rem;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .explanation {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+
+  .explanation p {
+    margin: 0 0 16px;
+  }
+
+  .explanation p:last-child {
+    margin-bottom: 0;
+  }
+
+  .explanation .list-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    color: var(--marigold-deep);
+  }
+
+  .status-line {
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-align: center;
+    padding: 10px 0;
+  }
+
+  .status-line.error { color: #B3453A; font-weight: 600; }
+
+  @media (max-width: 480px) {
+    .card { padding: 32px 22px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="masthead">
+    <div class="mark">Yojana<span>Mitra</span></div>
+    <p>Tell us about yourself. We'll tell you what you're owed.</p>
+  </div>
+
+  <div class="card">
+    <form id="profileForm">
+      <fieldset>
+        <legend>About you</legend>
+        <div class="field">
+          <label for="age">Your age</label>
+          <input type="number" id="age" min="1" max="120" required placeholder="e.g. 34">
+        </div>
+        <div class="field">
+          <label for="occupation">Primary occupation</label>
+          <select id="occupation">
+            <option value="farmer">Farmer</option>
+            <option value="business">Small business / self-employed</option>
+            <option value="salaried">Salaried employee</option>
+            <option value="student">Student</option>
+            <option value="other" selected>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="income">Approximate annual household income (₹)</label>
+          <input type="number" id="income" min="0" required placeholder="e.g. 180000">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your situation</legend>
+        <div class="check-row">
+          <input type="checkbox" id="owns_land">
+          <label for="owns_land">I own agricultural land</label>
+        </div>
+        <div class="check-row">
+          <input type="checkbox" id="owns_house">
+          <label for="owns_house">I already own a pucca (permanent, brick-built) house</label>
+        </div>
+        <div class="check-row">
+          <input type="checkbox" id="govt_employee">
+          <label for="govt_employee">I am a government employee</label>
+        </div>
+        <div class="check-row">
+          <input type="checkbox" id="pays_tax">
+          <label for="pays_tax">Someone in my family pays income tax</label>
+        </div>
+        <div class="check-row">
+          <input type="checkbox" id="is_student">
+          <label for="is_student">I am currently a student</label>
+        </div>
+        <div class="check-row">
+          <input type="checkbox" id="wants_loan" checked>
+          <label for="wants_loan">I'd be interested in a business loan</label>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="submit-btn" id="submitBtn">Find my schemes</button>
+    </form>
+
+    <div class="results" id="results">
+      <h2>Your matches</h2>
+      <div class="scheme-count" id="schemeCount"></div>
+      <div class="explanation" id="explanation"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const form = document.getElementById('profileForm');
+const submitBtn = document.getElementById('submitBtn');
+const results = document.getElementById('results');
+const schemeCount = document.getElementById('schemeCount');
+const explanation = document.getElementById('explanation');
+
+const BACKEND_URL = "http://127.0.0.1:5000/match";
+
+// Minimal markdown-to-HTML: escapes HTML first (safety), then converts
+// **bold**, numbered list lines, and line breaks. Good enough for the
+// plain-language explanations Gemini returns — not a full markdown parser.
+function renderMarkdown(text) {
+  const escapeHtml = (s) => s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+
+  let safe = escapeHtml(text);
+
+  // **bold** -> <strong>bold</strong>
+  safe = safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+
+  // Turn "1. Something" at the start of a line into a styled item
+  safe = safe.replace(/^(\d+)\.\s+/gm, '<span class="list-num">$1.</span> ');
+
+  // Preserve paragraph breaks
+  safe = safe.replace(/\n\n/g, "</p><p>");
+  safe = safe.replace(/\n/g, "<br>");
+
+  return `<p>${safe}</p>`;
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const profile = {
+    age: Number(document.getElementById('age').value),
+    occupation: document.getElementById('occupation').value,
+    annual_income: Number(document.getElementById('income').value),
+    owns_agricultural_land: document.getElementById('owns_land').checked,
+    owns_pucca_house: document.getElementById('owns_house').checked,
+    is_government_employee: document.getElementById('govt_employee').checked,
+    pays_income_tax: document.getElementById('pays_tax').checked,
+    is_student: document.getElementById('is_student').checked,
+    wants_business_loan: document.getElementById('wants_loan').checked,
+  };
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Checking your matches...";
+  results.classList.remove('show');
+
+  try {
+    const response = await fetch(BACKEND_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(profile)
+    });
+
+    if (!response.ok) {
+      throw new Error(`Server returned status ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    schemeCount.textContent = data.matched_scheme_names.length > 0
+      ? `You may qualify for ${data.matched_scheme_names.length} scheme(s): ${data.matched_scheme_names.join(", ")}`
+      : "No matches found in our current database.";
+
+    explanation.innerHTML = renderMarkdown(data.explanation);
+    results.classList.add('show');
+
+  } catch (err) {
+    schemeCount.textContent = "";
+    explanation.textContent = "Something went wrong reaching the server. Make sure app.py is running on http://127.0.0.1:5000, then try again.";
+    results.classList.add('show');
+    console.error(err);
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Find my schemes";
+  }
+});
+</script>
+
+</body>
+</html>
